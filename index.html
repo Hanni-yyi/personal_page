@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f0df">
+  <meta name="description" content="黃子芹的個人介紹頁，分享甜點、跳舞與手搖飲。">
+  <title>黃子芹｜Personal Profile</title>
+  <style>
+    :root {
+      --cream: #f7f0df;
+      --paper: #fffaf0;
+      --ink: #24211f;
+      --muted: #777067;
+      --line: #d9cfbd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--cream);
+      background-image: radial-gradient(#292522 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      width: min(100% - 36px, 980px);
+      margin: 34px auto;
+      padding: clamp(22px, 5vw, 58px);
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 9px 9px 0 var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+      font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .bow { display: inline-block; font-size: 2rem; line-height: 1; color: var(--ink); }
+    nav { display: flex; gap: 22px; font-size: .88rem; }
+    nav a { border-bottom: 1px solid transparent; }
+    nav a:hover { border-color: var(--ink); }
+    .hero {
+      min-height: 430px; display: grid; grid-template-columns: 1.2fr .8fr;
+      align-items: center; gap: 30px; padding: 64px 0 54px;
+    }
+    .eyebrow { letter-spacing: .24em; font-size: .78rem; color: var(--muted); }
+    h1 { font-family: Georgia, "Noto Serif TC", serif; font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: 1.08; margin: 16px 0; letter-spacing: .04em; }
+    .hero p { max-width: 430px; color: var(--muted); margin: 18px 0 28px; }
+    .pill {
+      display: inline-block; padding: 10px 20px; border: 1px solid var(--ink);
+      border-radius: 99px; font-size: .85rem; transition: .2s;
+    }
+    .pill:hover { color: var(--paper); background: var(--ink); }
+    .stamp {
+      aspect-ratio: 1; max-width: 270px; width: 100%; margin: auto;
+      border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(#252220 1.5px, transparent 1.5px);
+      background-size: 17px 17px; position: relative;
+    }
+    .stamp-inner {
+      width: 73%; aspect-ratio: 1; border-radius: 50%; background: var(--cream);
+      border: 1px solid var(--ink); display: grid; place-items: center; text-align: center;
+      font-family: Georgia, serif; font-size: 1.35rem; line-height: 1.4;
+    }
+    .stamp-inner span { display: block; font-family: sans-serif; font-size: .7rem; letter-spacing: .2em; }
+    section { padding: 34px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+    h2 { margin: 0; font-family: Georgia, "Noto Serif TC", serif; font-size: 2rem; }
+    .section-head small { color: var(--muted); letter-spacing: .16em; }
+    .about {
+      display: grid; grid-template-columns: 130px 1fr; gap: 24px; align-items: center;
+    }
+    .initial {
+      width: 120px; height: 120px; border: 1px solid var(--ink); border-radius: 50%;
+      display: grid; place-items: center; font-family: Georgia, serif; font-size: 2.4rem;
+      background: var(--cream);
+    }
+    .about p { margin: 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      min-height: 180px; padding: 22px; border: 1px solid var(--ink);
+      background: var(--cream); position: relative;
+    }
+    .card .number { font-family: Georgia, serif; font-size: .85rem; color: var(--muted); }
+    .card h3 { margin: 28px 0 6px; font-size: 1.2rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .card .mini-bow { position: absolute; right: 16px; top: 12px; font-size: 1.4rem; }
+    .quote {
+      text-align: center; padding: 42px 12px; font-family: Georgia, "Noto Serif TC", serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+    }
+    footer {
+      border-top: 1px solid var(--line); padding-top: 20px; display: flex;
+      justify-content: space-between; gap: 12px; color: var(--muted); font-size: .78rem;
+      letter-spacing: .08em;
+    }
+    @media (max-width: 650px) {
+      .page { margin: 16px auto; box-shadow: 5px 5px 0 var(--ink); }
+      .topline { align-items: flex-start; }
+      nav { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .hero { grid-template-columns: 1fr; padding: 48px 0 38px; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .stamp { max-width: 190px; }
+      .about { grid-template-columns: 1fr; text-align: center; }
+      .initial { margin: auto; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 145px; }
+      .card h3 { margin-top: 18px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topline">
+      <span>MY LITTLE PROFILE</span>
+      <nav aria-label="主要導覽">
+        <a href="#about">關於我</a>
+        <a href="#likes">興趣</a>
+        <a href="#skills">專長</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">HELLO, NICE TO MEET YOU</div>
+        <h1>黃子芹</h1>
+        <p>喜歡用甜點記錄生活，也喜歡跟著音樂跳舞。這裡是我的小小個人介紹，歡迎認識我！</p>
+        <a class="pill" href="#about">認識更多　↘</a>
+      </div>
+      <div class="stamp" aria-label="黑色波點裝飾">
+        <div class="stamp-inner">A little<br>about me<span>EST. 2026</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-head"><h2>關於我</h2><small>ABOUT ME</small></div>
+      <div class="about">
+        <div class="initial">子芹</div>
+        <p>嗨！我是黃子芹。比起把生活過得一成不變，我更喜歡嘗試有趣的新事物。從動手做甜點到隨著音樂舞動，每一件喜歡的事，都讓日常多一點可愛的小驚喜。</p>
+      </div>
+    </section>
+
+    <section id="likes">
+      <div class="section-head"><h2>我的興趣</h2><small>THINGS I LOVE</small></div>
+      <div class="cards">
+        <article class="card">
+          <span class="number">01 / HOBBY</span><span class="mini-bow">🎀</span>
+          <h3>做甜點</h3><p>享受準備材料、製作到完成的過程。</p>
+        </article>
+        <article class="card">
+          <span class="number">02 / HOBBY</span><span class="mini-bow">🎀</span>
+          <h3>跳舞</h3><p>跟著喜歡的音樂，享受舞動的時光。</p>
+        </article>
+        <article class="card" id="skills">
+          <span class="number">03 / SKILL</span><span class="mini-bow">🎀</span>
+          <h3>製作手搖飲</h3><p>熟悉手搖飲的調製與製作。</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote">“ Little things make life lovely. ”</div>
+
+    <footer>
+      <span>© 2026 黃子芹</span>
+      <span>MADE WITH A LITTLE LOVE & DOTS</span>
+    </footer>
+  </main>
+</body>
+</html>
