@@ -53,6 +53,34 @@
     .eyebrow { letter-spacing: .24em; font-size: .78rem; color: var(--muted); }
     h1 { font-family: Georgia, "Noto Serif TC", serif; font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: 1.08; margin: 16px 0; letter-spacing: .04em; }
     .hero p { max-width: 430px; color: var(--muted); margin: 18px 0 28px; }
+    .tagline {
+      display: inline-block;
+      margin: 4px 0 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      font-style: italic;
+      letter-spacing: .025em;
+      transform-origin: center;
+    }
+    .shadow-drop-2-center {
+      animation: shadow-drop-2-center .4s cubic-bezier(.25,.46,.45,.94) both;
+    }
+    @keyframes shadow-drop-2-center {
+      0% {
+        transform: translateZ(0);
+        box-shadow: 0 0 0 0 rgba(0,0,0,0);
+      }
+      100% {
+        transform: translateZ(50px);
+        box-shadow: 0 0 20px 0 rgba(0,0,0,.35);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shadow-drop-2-center { animation: none; box-shadow: 0 0 20px 0 rgba(0,0,0,.25); }
+    }
     .pill {
       display: inline-block; padding: 10px 20px; border: 1px solid var(--ink);
       border-radius: 99px; font-size: .85rem; transition: .2s;
@@ -132,6 +160,7 @@
       <div>
         <div class="eyebrow">HELLO, NICE TO MEET YOU</div>
         <h1>黃子芹</h1>
+        <div class="tagline shadow-drop-2-center">It is not perfect to be beautiful.</div>
         <p>喜歡用甜點記錄生活，也喜歡跟著音樂跳舞。這裡是我的小小個人介紹，歡迎認識我！</p>
         <a class="pill" href="#about">認識更多　↘</a>
       </div>
